@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parallelogram</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        #shape-container {
+            position: relative;
+            width: 600px;
+            height: 400px;
+            margin: auto;
+        }
+
+        #parallelogram {
+            position: absolute;
+            bottom: 50px;
+            left: 100px;
+            transition: 0.3s ease;
+            background-color: red;
+            transform-origin: bottom left;
+        }
+
+        #s1,
+        #s2,
+        #angle {
+            position: absolute;
+            font-weight: bold;
+            padding: 2px 4px;
+            z-index: 10;
+        }
+
+        #s1 {
+            top: 360px;
+            transform: translateX(-50%);
+        }
+
+        #s2 {
+            left: 30px;
+            transform: translateY(-50%);
+        }
+
+        #inps {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-top: 50px;
+        }
+
+        #angle {
+            left: 110px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="inps">
+        <input type="text" placeholder="Enter area" id="are" />
+        <input type="text" placeholder="Enter perimeter" id="per" />
+        <button onclick="sub()">Check</button>
+    </div>
+    <div id="flex">
+        <div id="shape-container">
+            <div id="parallelogram"></div>
+            <div id="s1"></div>
+            <div id="s2"></div>
+            <div id="angle"></div>
+        </div>
+    </div>
+    <script>
+        let sls = [];
+        function paral(P, A) {
+            const s = P / 2;
+            const sls = [];
+            for (let a = 0.1; a < s; a += 0.01) {
+                const b = s - a;
+                const ab = a * b;
+                const sin = A / ab;
+
+                if (sin > 0 && sin <= 1) {
+                    sls.push({ a, b, sin });
+                }
+            }
+
+            return sls;
+        }
+        function dsp(index) {
+            if (sls.length === 0) return;
+            const { a, b, sin } = sls[index];
+            const rd = Math.asin(sin);
+            const dg = rd * 180 / Math.PI;
+            const base = a * 20;
+            const h = b * sin * 20;
+            const offsetX = b * Math.cos(rd) * 20;
+            const para = document.getElementById("parallelogram");
+            const s1 = document.getElementById("s1");
+            const s2 = document.getElementById("s2");
+            const angle = document.getElementById("angle");
+            para.style.width = base + "px";
+            para.style.height = h + "px";
+            para.style.transform = `translateX(${offsetX}px) skewX(-${(90 - dg).toFixed(2)}deg)`;
+            s1.innerText = `Side a (base): ${a.toFixed(2)}`;
+            s2.innerText = `Side b: ${b.toFixed(2)}`;
+            angle.innerText = `Angle: ${dg.toFixed(2)}°`;
+            s1.style.left = `${100 + base / 2}px`;
+            s2.style.top = `${350 - h / 2}px`;
+            angle.style.top = `${320 - h}px`;
+        }
+        function sub() {
+            const A = parseFloat(document.getElementById("are").value)
+            const P = parseFloat(document.getElementById("per").value)
+            sls = paral(P, A)
+            if (sls.length === 0) {
+                alert("Parallelogram doesn't exist")
+                return
+            }
+            dsp(0)
+        }
+    </script>
+</body>
+
+</html>
