@@ -12,7 +12,7 @@
             box-sizing: border-box;
         }
 
-        #shape-container {
+        /* #shape-container {
             position: relative;
             width: 600px;
             height: 400px;
@@ -57,12 +57,24 @@
 
         #angle {
             left: 110px;
-        }
+        } */
+    
+    #mih{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding-top: 70px;
+    }
+
+    input,button{
+        padding: 7px 10px;
+    }
     </style>
 </head>
 
 <body>
-    <div id="inps">
+    <!-- <div id="inps">
         <input type="text" placeholder="Enter area" id="are" />
         <input type="text" placeholder="Enter perimeter" id="per" />
         <button onclick="sub()">Check</button>
@@ -74,8 +86,8 @@
             <div id="s2"></div>
             <div id="angle"></div>
         </div>
-    </div>
-    <script>
+    </div> -->
+    <!-- <script>
         let sls = [];
         function paral(P, A) {
             const s = P / 2;
@@ -123,6 +135,35 @@
                 return
             }
             dsp(0)
+        }
+    </script> -->
+    <div id="mih">
+        <div><input type="enter" name="enter" id="enter" placeholder="enter number">
+        <button onclick="rune()">Submit</button></div>
+        <h1>The answer is position <span id="span2"></span></h1>
+    </div>
+    <script>
+        const inp = document.getElementById('enter')
+        const span = document.getElementById('span2')
+        function rune() {
+            const ansar = []
+            for (i = 1; i <= inp.value; i++) {
+                ansar.push(i)
+            }
+            console.log(ansar)
+            while (ansar.length > 1) {
+                for (i = 0; i < ansar.length; i++) {
+                    if (ansar[i + 1] == undefined) {
+                        ansar.shift()
+                    } else {
+                        ansar.splice(i + 1, 1)
+                        
+                    }
+                    console.log(ansar)
+                }
+            }
+            console.log(ansar)
+            span.innerText = ansar[0]
         }
     </script>
 </body>
